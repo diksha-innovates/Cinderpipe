@@ -1,0 +1,25 @@
+pipeline demo-ci
+
+step checkout
+cmd = echo "cloning repo..." && sleep 1 && echo "checked out commit abc123"
+timeout_sec = 10
+mem_limit_mb = 64
+cpu_limit_sec = 5
+
+step build
+cmd = echo "compiling sources..." && sleep 1 && echo "build succeeded"
+timeout_sec = 15
+mem_limit_mb = 256
+cpu_limit_sec = 10
+
+step test
+cmd = echo "running unit tests..." && sleep 1 && echo "12 passed, 0 failed"
+timeout_sec = 15
+mem_limit_mb = 128
+cpu_limit_sec = 10
+
+step slow-step
+cmd = sleep 5 && echo "should not get here"
+timeout_sec = 2
+mem_limit_mb = 32
+cpu_limit_sec = 2
